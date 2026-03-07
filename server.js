@@ -4,8 +4,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import productRouter from './routes/product.routes.js';
 import { connectDB } from "./config/mongodb.js";
-import authRouter from './routes/auth.routes.js';
-
+import userRouter from './routes/user.routes.js';
 dotenv.config();
 
 
@@ -15,7 +14,7 @@ app.use(express.json());
 connectDB();
 
 const PORT = process.env.PORT || 3000;
-app.use('/', authRouter);
+app.use('/api', userRouter);
 app.use('/api',productRouter)
 
 app.listen(PORT, () => {
